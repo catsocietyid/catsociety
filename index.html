@@ -33,26 +33,6 @@
   nav a { display: flex; align-items: center; min-height: 44px; padding: 8px 16px; color: var(--teks); text-decoration: none; font-size: .95rem; }
   nav a.aktif, nav a:hover { background: var(--cokelat); color: #fff; border-radius: 6px; }
 
-  /* Widget Bahasa Google Translate */
-  #google_translate_element { display: flex; align-items: center; }
-  .goog-te-gadget { font-family: "Nunito", Arial, sans-serif !important; font-size: 0 !important; color: transparent !important; }
-  .goog-te-gadget .goog-te-combo {
-    margin: 0 !important;
-    min-height: 40px;
-    padding: 6px 14px;
-    border: 1.5px solid #e4c9bb;
-    border-radius: 999px;
-    background: #fff4ea;
-    color: var(--cokelat);
-    font-family: "Nunito", Arial, sans-serif;
-    font-size: .85rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .goog-te-gadget .goog-te-combo:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
-  .goog-te-gadget > span, .goog-te-banner-frame.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
-  body { top: 0 !important; }
-
   /* Hero */
   .hero { display: grid; grid-template-columns: 1fr; gap: 24px; margin: 40px auto; }
   .hero-teks { background: var(--cokelat); color: #fff; border-radius: 24px; padding: 44px 48px; display: flex; flex-direction: column; justify-content: center; }
@@ -290,7 +270,7 @@
 
 <header>
   <div class="bungkus">
-    <a class="logo notranslate" href="#home"><img src="logo.png" alt="Logo CatSociety" width="150" height="150"></a>
+    <a class="logo" href="#home"><img src="logo.png" alt="Logo CatSociety" width="150" height="150"></a>
     <nav aria-label="Menu utama">
       <ul>
         <li><a href="toko.html">Belanja</a></li>
@@ -299,7 +279,6 @@
         <li><a href="#kontak">Kontak</a></li>
       </ul>
     </nav>
-    <div id="google_translate_element" class="notranslate"></div>
   </div>
 </header>
 
@@ -310,7 +289,7 @@
       <h1>Semua yang<br><span>Kucing</span> Kamu Suka</h1>
       <div class="teks-isi">
       <p>Hello, Cat Lovers! 🐾</p>
-      <p>Selamat datang di <span class="notranslate">CatSociety</span>!</p>
+      <p>Selamat datang di CatSociety!</p>
       <p>Tempat makanan favorit si meong, kebutuhan hariannya, dan segala hal kecil yang bikin hidup mereka lebih happy.</p>
       <p>Karena buat kita, anabul bukan sekadar keluarga…</p>
       <p>Psst… sebenarnya dia juragan yang sedang menyamar. 😼</p>
@@ -325,8 +304,8 @@
       <div class="foto-atas"><img src="hero.jpg" alt="Anak kucing berbulu abu-abu berbaring di sofa gelap" width="600" height="420"></div>
       <a class="ig-kartu" id="igKartu" href="https://www.instagram.com/catsocietyid/" target="_blank" rel="noopener" aria-label="Buka Instagram CatSociety">
         <div class="ig-lapis"></div>
-        <div class="ig-atas"><span>📸 Terbaru di Instagram</span><span class="notranslate">@catsocietyid</span></div>
-        <div class="ig-bawah"><p id="igCap">Ikuti petualangan para juragan di Instagram <span class="notranslate">@catsocietyid</span> 🐾</p><small id="igMeta">Lihat di Instagram ➜</small></div>
+        <div class="ig-atas"><span>📸 Terbaru di Instagram</span><span>@catsocietyid</span></div>
+        <div class="ig-bawah"><p id="igCap">Ikuti petualangan para juragan di Instagram @catsocietyid 🐾</p><small id="igMeta">Lihat di Instagram ➜</small></div>
       </a>
     </div>
   </section>
@@ -337,13 +316,13 @@
       <img src="belanja.jpg" alt="Kucing dengan kalung oranye di samping mangkuk makan" width="500" height="340">
       <div>
         <h2>Belanja <span>Praktis</span> Online</h2>
-        <p>Temukan dry food, wet food, premium food, treats, tofu litter, dan aksesori kucing favorit di <span class="notranslate">Shopee</span>, <span class="notranslate">Blibli</span>, dan <span class="notranslate">Toco</span>. Pengalaman belanja yang terkurasi… yang pastinya tidak bikin kantong jebol dan juragan tetap bahagia (itu kan yang paling penting).</p>
+        <p>Temukan dry food, wet food, premium food, treats, tofu litter, dan aksesori kucing favorit di Shopee, Blibli, dan Toco. Pengalaman belanja yang terkurasi… yang pastinya tidak bikin kantong jebol dan juragan tetap bahagia (itu kan yang paling penting).</p>
         <p><a class="tombol kuning" href="toko.html">🛒 Pesan langsung di toko kami</a><br><small>Tanpa bayar di halaman ini: admin mengonfirmasi lewat WhatsApp.</small></p>
         <p style="margin:14px 0 6px;font-weight:700">Atau belanja lewat marketplace:</p>
         <div class="toko">
-          <a class="tombol notranslate" href="https://s.shopee.co.id/7zx8YazCsb" target="_blank" rel="noopener">Shopee</a>
-          <a class="tombol notranslate" href="https://blibli.onelink.me/GNtk/5qwj2i03" target="_blank" rel="noopener">Blibli</a>
-          <a class="tombol notranslate" href="https://toco.id/link/3gtC7879R7nbFtY5GxPBy1" target="_blank" rel="noopener">Toco</a>
+          <a class="tombol" href="https://s.shopee.co.id/7zx8YazCsb" target="_blank" rel="noopener">Shopee</a>
+          <a class="tombol" href="https://blibli.onelink.me/GNtk/5qwj2i03" target="_blank" rel="noopener">Blibli</a>
+          <a class="tombol" href="https://toco.id/link/3gtC7879R7nbFtY5GxPBy1" target="_blank" rel="noopener">Toco</a>
         </div>
       </div>
     </div>
@@ -352,14 +331,14 @@
   <!-- PET SITTER -->
   <section id="petsitter" class="sitter">
     <div class="bungkus">
-      <h2>Pet Sitter <span class="notranslate">CatSociety</span> 🐾</h2>
+      <h2>Pet Sitter CatSociety 🐾</h2>
       <div class="isi">
         <div class="teks">
           <p><b><i>Layanan Memanjakan Anabul Saat Kamu Sibuk</i></b></p>
           <p>Kamu boleh pergi atau sibuk kerja, tapi perhatian buat si meong jangan sampai berhenti. 🐾<br>
           Ada kalanya kamu harus bekerja berjam-jam, bepergian, atau punya kesibukan lain. Tapi, pikiran tetap tertinggal di rumah…</p>
           <p>“Si meong sudah makan belum, ya?”<br>“Siapa yang nemenin main pas zoomies?”<br>“Litter box-nya sudah dibersihkan?”</p>
-          <p><b>Tenang, <span class="notranslate">CatSociety</span> siap membantu!</b></p>
+          <p><b>Tenang, CatSociety siap membantu!</b></p>
           <p>Melalui layanan Pet Sitter, kami memastikan anabul tetap mendapatkan perhatian, makanan, dan stimulasi bermain saat kamu tidak berada di rumah. Karena mereka bukan sekadar hewan peliharaan, mereka adalah juragan kecil yang punya rutinitas istimewa. 👑</p>
           <p><i>You take care of your day. We’ll help take care of your little boss.</i></p>
           <p style="margin-top:16px"><a class="tombol kuning" style="border:1px solid var(--cokelat)" href="https://wa.me/6289654978033?text=Halo%20CatSociety,%20saya%20mau%20tanya%20layanan%20Pet%20Sitter" target="_blank" rel="noopener">Chat Pet Sitter via WhatsApp 💬</a></p>
@@ -433,18 +412,18 @@
           <div>
             <div class="ikon" aria-hidden="true">💬</div>
             <h3><b>WhatsApp</b> Chat</h3>
-            <p><a class="notranslate" href="https://wa.me/6289654978033" target="_blank" rel="noopener">0896 - 5497 - 8033</a></p>
+            <p><a href="https://wa.me/6289654978033" target="_blank" rel="noopener">0896 - 5497 - 8033</a></p>
           </div>
           <div>
             <div class="ikon" aria-hidden="true">📍</div>
             <h3>Lokasi <b>Kami</b></h3>
-            <p class="notranslate">Jl. Cempaka Raya No.8, Rengas, Tangerang Selatan, Banten 15412</p>
+            <p>Jl. Cempaka Raya No.8, Rengas, Tangerang Selatan, Banten 15412</p>
             <p><a href="https://maps.app.goo.gl/YTKYuK58QKucSRoNA" target="_blank" rel="noopener">Buka di Google Maps ➜</a></p>
           </div>
           <div>
             <div class="ikon" aria-hidden="true">📸</div>
             <h3><b>Instagram</b></h3>
-            <p><a class="notranslate" href="https://www.instagram.com/catsocietyid/" target="_blank" rel="noopener">@catsocietyid</a></p>
+            <p><a href="https://www.instagram.com/catsocietyid/" target="_blank" rel="noopener">@catsocietyid</a></p>
           </div>
           <div>
             <div class="ikon" aria-hidden="true">⏰</div>
@@ -468,16 +447,16 @@
 
 <footer>
   <div class="bungkus">
-    <span class="notranslate">© CatSociety · catsociety.web.id</span>
+    <span>© CatSociety · catsociety.web.id</span>
     <span>
       <a href="toko.html">Toko</a>
       <a href="katalog.html">Marketplace</a>
       <a href="https://maps.app.goo.gl/YTKYuK58QKucSRoNA" target="_blank" rel="noopener">Lokasi</a>
-      <a class="notranslate" href="https://www.instagram.com/catsocietyid/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.instagram.com/catsocietyid/" target="_blank" rel="noopener">Instagram</a>
     </span>
     <span class="tim">Khusus tim:
-      <a class="notranslate" href="https://erp.catsociety.web.id/login?redirect-to=%2Fdesk" target="_blank" rel="noopener noreferrer nofollow">Internal Access</a>
-      <a class="notranslate" href="https://mail.zoho.com/zm/#mail/folder/inbox" target="_blank" rel="noopener noreferrer nofollow">Login Webmail</a>
+      <a href="https://erp.catsociety.web.id/login?redirect-to=%2Fdesk" target="_blank" rel="noopener noreferrer nofollow">Internal Access</a>
+      <a href="https://mail.zoho.com/zm/#mail/folder/inbox" target="_blank" rel="noopener noreferrer nofollow">Login Webmail</a>
     </span>
   </div>
 </footer>
@@ -572,7 +551,7 @@
 
   function tombol(){
     return Object.keys(TOKO).map(function(n){
-      return '<a class="tombol" href="'+TOKO[n]+'" target="_blank" rel="noopener">Cek <span class="notranslate">'+n+'</span></a>';
+      return '<a class="tombol" href="'+TOKO[n]+'" target="_blank" rel="noopener">Cek '+n+'</a>';
     }).join(" ");
   }
 
@@ -834,40 +813,6 @@
    .catch(function(){});
 })();
 </script>
-<script>
-(function() {
-  var DIDUKUNG = ["id", "en", "ja", "ko", "zh-CN", "zh-TW", "ar", "fr", "de", "es", "nl"];
-
-  function deteksiBahasaBrowser() {
-    var daftar = navigator.languages || [navigator.language || "id"];
-    for (var i = 0; i < daftar.length; i++) {
-      var raw = daftar[i];
-      var kode2 = raw.toLowerCase().slice(0, 2);
-      if (kode2 === "id" || kode2 === "ms") return "id";
-      if (raw.toLowerCase().indexOf("zh-hant") === 0 || raw.toLowerCase() === "zh-tw") return "zh-TW";
-      if (kode2 === "zh") return "zh-CN";
-      if (DIDUKUNG.indexOf(kode2) !== -1) return kode2;
-    }
-    return "id";
-  }
-
-  if (document.cookie.indexOf("googtrans=") === -1) {
-    var target = deteksiBahasaBrowser();
-    if (target !== "id") {
-      document.cookie = "googtrans=/id/" + target + "; path=/";
-    }
-  }
-})();
-
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement({
-    pageLanguage: "id",
-    includedLanguages: "id,en,ja,ko,zh-CN,zh-TW,ar,fr,de,es,nl",
-    autoDisplay: false
-  }, "google_translate_element");
-}
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <a class="wa-float" href="https://wa.me/6289654978033?text=Halo%20CatSociety!%20Saya%20mau%20tanya-tanya%20%F0%9F%90%BE" target="_blank" rel="noopener" aria-label="Chat WhatsApp CatSociety"><span aria-hidden="true">💬</span> Chat WhatsApp</a>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5ddf16bdfdfb4ec5adc95e4e1a4df75b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
