@@ -364,10 +364,25 @@ $("#formCheckout").addEventListener("submit", async (e)=>{
     });
     const data = await res.json().catch(()=>({}));
     if(!res.ok){
-      // Pesan error dari Server Script (mis. stok habis) tampil apa adanya.
-      const msg = (data && data.exc_type) ? (data.message || "Gagal membuat pesanan.")
-        : (data.message || "Gagal membuat pesanan. Coba lagi atau chat admin.");
-      throw new Error(typeof msg === "string" ? msg : "Gagal membuat pesanan.");
+      // Tampilkan pesan persis dari server (417 ValidationError dari
+      // frappe.throw / so.insert), bukan cuma "Gagal membuat pesanan."
+      // Frappe mengirimnya di beberapa tempat sekaligus: message,
+      // exception, dan _server_messages (string JSON berisi array).
+      // Tanpa ini, kegagalan di so.insert() tidak bisa dilacak —
+      // itu yang terjadi 29-30 Nov: halaman cuma bilang gagal,
+      // sementara penyebab sebenarnya tersembunyi di respons 417.
+      let msg = "";
+      try{
+        const sm = JSON.parse(data._server_messages || "[]");
+        if(Array.isArray(sm) && sm.length && sm[0].message) msg = sm[0].message;
+      }catch(e){}
+      if(!msg && typeof data.message === "string" && data.message) msg = data.message;
+      if(!msg && typeof data.exception === "string" && data.exception) msg = data.exception;
+      // Bersihkan tag HTML yang kadang ikut di _server_messages.
+      msg = String(msg || "").replace(/<[^>]+>/g, "").trim();
+      // "ValidationError: ..." -> tampilkan bagian setelah titik dua.
+      if(msg.includes(":")) msg = msg.split(":").slice(1).join(":").trim();
+      throw new Error(msg || ("Gagal membuat pesanan. (HTTP " + res.status + ") Coba lagi atau chat admin."));
     }
     const so = data.message && data.message.sales_order;
     if(!so) throw new Error("Server tidak mengembalikan nomor pesanan.");
