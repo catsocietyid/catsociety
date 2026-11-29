@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toko CatSociety – Pesan Langsung</title>
+<meta name="description" content="Pilih produk kucing favoritmu dan kirim pesanan. Admin CatSociety mengonfirmasi lewat WhatsApp.">
+<link rel="canonical" href="https://catsociety.web.id/toko.html">
+<meta name="theme-color" content="#93371d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toko CatSociety – Pesan Langsung">
+<meta property="og:description" content="Pilih produk kucing favoritmu dan kirim pesanan. Admin CatSociety mengonfirmasi lewat WhatsApp.">
+<meta property="og:url" content="https://catsociety.web.id/toko.html">
+<meta property="og:image" content="https://catsociety.web.id/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#93371d;--k:#fffb8f;--t:#333;--g:#0a6b46}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,Arial,sans-serif;color:var(--t);line-height:1.55;background:#fff}
+.w{width:min(1100px,92%);margin:0 auto}a{color:var(--c)}
+button,input,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;z-index:20}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+header a.l{font-weight:700;text-decoration:none;font-size:1.15rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--c);background:var(--c);color:#fff;font-weight:700;text-decoration:none}
+.btn.o{background:#fff;color:var(--c)}.btn.k{background:var(--k);color:var(--c)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{background:var(--c);color:#fff;padding:28px 0}.hero h1{margin:0 0 6px;font-weight:600}.hero p{margin:0;max-width:60ch}
+.alat{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+.alat input{flex:1;min-width:200px;min-height:44px;padding:0 16px;border:1px solid #bbb;border-radius:999px}
+.cip{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.cip button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #e4c9bb;background:#fff}
+.cip button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.st{font-size:.85rem;color:#666;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;padding-bottom:40px}
+.kt{border:1px solid #eee;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.kt .im{aspect-ratio:4/3;background:#ead9cf;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.kt img{width:100%;height:100%;object-fit:cover}
+.kt .bd{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}.kt h3{margin:0;font-size:1rem}
+.kt p{margin:0;font-size:.85rem;color:#555}.hg{font-weight:700;color:var(--c)}
+.lb{align-self:flex-start;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#e6f4ec;color:var(--g)}.lb.h{background:#eee;color:#555}
+.kt .btn{margin-top:auto;min-height:44px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #eee}.dh h2{margin:0;font-size:1.15rem}
+.db{padding:14px 18px;overflow:auto;max-height:62vh}.df{padding:14px 18px;border-top:1px solid #eee;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.ba{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f2f2f2}.ba .n{flex:1}.ba small{color:#666}
+.qt{display:flex;align-items:center;gap:6px}.qt button{width:44px;height:44px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:1.1rem}
+label{display:block;font-weight:700;margin:12px 0 4px}input[type=text],input[type=tel],textarea{width:100%;padding:10px 14px;border:1px solid #bbb;border-radius:12px}
+.er{color:#b3261e;font-size:.85rem;min-height:1.2em;margin:2px 0 0}.cat{font-size:.82rem;color:#555;background:#fff4ea;border-radius:12px;padding:10px 12px;margin:10px 0}
+.jb{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}.toast.on{opacity:1}
+footer{background:var(--c);color:#fff;padding:22px 0;font-size:.9rem}footer a{color:#fff;margin-right:14px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="l" href="index.html">🐾 CatSociety</a>
+<nav aria-label="Menu toko" style="display:flex;gap:8px;flex-wrap:wrap">
+<a class="btn o" href="katalog.html">Marketplace</a>
+<button class="btn k" id="bKer" type="button">🛒 Keranjang (<span id="jml">0</span>)</button>
+</nav></div></header>
+
+<section class="hero"><div class="w"><h1>Toko CatSociety</h1>
+<p>Pilih produk, kirim pesanan. Tidak ada pembayaran di halaman ini: admin akan menghubungi kamu lewat WhatsApp untuk konfirmasi, ongkir, dan pembayaran.</p></div></section>
+
+<main class="w">
+<div class="alat"><input type="search" id="cari" placeholder="Cari produk…" aria-label="Cari produk"></div>
+<div class="cip" id="cip" role="group" aria-label="Kategori"></div>
+<p class="st" id="st" role="status">Memuat produk…</p>
+<div class="grid" id="grid"></div>
+<div id="galat" hidden class="cat"></div>
+</main>
+
+<dialog id="dKer" aria-labelledby="tKer"><div class="dh"><h2 id="tKer">Keranjang</h2><button class="btn o" type="button" data-tutup>Tutup</button></div>
+<div class="db" id="isiKer"></div>
+<div class="df"><strong id="totKer" style="margin-right:auto"></strong><button class="btn" id="bCek" type="button">Lanjut checkout</button></div></dialog>
+
+<dialog id="dCek" aria-labelledby="tCek"><form id="fCek" novalidate>
+<div class="dh"><h2 id="tCek">Checkout</h2><button class="btn o" type="button" data-tutup>Tutup</button></div>
+<div class="db">
+<p class="cat">Tidak ada pembayaran di sini. Pesananmu masuk sebagai permintaan; stok baru dikunci setelah admin menyetujui.</p>
+<label for="fNama">Nama</label><input type="text" id="fNama" autocomplete="name" required maxlength="80"><p class="er" id="eNama"></p>
+<label for="fWa">No. WhatsApp</label><input type="tel" id="fWa" autocomplete="tel" inputmode="tel" required placeholder="0812xxxxxxx"><p class="er" id="eWa"></p>
+<label for="fAl">Alamat lengkap</label><textarea id="fAl" rows="3" required maxlength="300"></textarea><p class="er" id="eAl"></p>
+<label for="fCt">Catatan (opsional)</label><textarea id="fCt" rows="2" maxlength="300"></textarea>
+<div class="jb" aria-hidden="true"><label for="fWeb">Jangan diisi</label><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>
+<p class="cat">Nama, nomor WA, dan alamat hanya dipakai untuk memproses pesanan ini. Jangan tulis data lain yang tidak perlu.</p>
+<p class="er" id="eKirim" role="alert"></p>
+</div>
+<div class="df"><strong id="totCek" style="margin-right:auto"></strong><button class="btn" id="bKirim" type="submit">Kirim pesanan</button></div></form></dialog>
+
+<dialog id="dOk" aria-labelledby="tOk"><div class="dh"><h2 id="tOk">Pesanan terkirim 🎉</h2></div>
+<div class="db"><p>Nomor pesanan: <strong id="noSo"></strong></p><p>Admin akan menghubungi kamu lewat WhatsApp untuk konfirmasi. Terima kasih sudah belanja di CatSociety!</p></div>
+<div class="df"><a class="btn k" id="waAdm" target="_blank" rel="noopener" href="#">💬 Chat admin</a><button class="btn" type="button" data-tutup>Selesai</button></div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="w"><a href="index.html">Beranda</a><a href="katalog.html">Marketplace</a><a href="https://maps.app.goo.gl/YTKYuK58QKucSRoNA" target="_blank" rel="noopener">Lokasi</a></div></footer>
+
+<script>
+(function(){
+var C={erp:"https://erp.catsociety.web.id",wa:"6289654978033",kk:"cs_keranjang_v1",kd:"cs_katalog_v1",kp:"cs_pemesan_v1",maks:50};
+var $=function(i){return document.getElementById(i)},rp=function(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n)};
+var produk=[],kat="Semua",ker=baca(C.kk,{});
+function baca(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function simpan(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1800)}
+function cari(k){for(var i=0;i<produk.length;i++)if(produk[i].kode===k)return produk[i];return null}
+function rapiWa(s){var n=String(s||"").replace(/\D/g,"");if(n.indexOf("0")===0)n="62"+n.slice(1);else if(n.indexOf("8")===0)n="62"+n;return(n.indexOf("62")===0&&n.length>=11&&n.length<=15)?n:""}
+function jumlah(){var n=0;for(var k in ker)n+=ker[k];$("jml").textContent=n}
+
+// ---- katalog ----
+function muat(){
+  fetch(C.erp+"/api/method/get_katalog",{credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    if(!d.message||!d.message.ok)throw 0;produk=d.message.produk;simpan(C.kd,{p:produk,t:d.message.diperbarui});
+    $("st").textContent="Data stok dan harga diambil langsung dari toko kami.";gambar()
+  }).catch(function(){
+    var s=baca(C.kd,null);
+    if(s&&s.p){produk=s.p;$("st").textContent="Toko sedang sulit dijangkau. Menampilkan data tersimpan ("+(s.t||"")+"); stok bisa sudah berubah.";gambar()}
+    else{$("st").textContent="";var g=$("galat");g.hidden=false;g.textContent="Katalog belum bisa dimuat. Silakan lihat produk kami di ";var a=el("a","","marketplace");a.href="katalog.html";g.appendChild(a);g.appendChild(document.createTextNode(" atau chat admin lewat WhatsApp."))}
+  })
+}
+function kategori(){
+  var s={};produk.forEach(function(p){if(p.kategori)s[p.kategori]=1});var box=$("cip");box.textContent="";
+  ["Semua"].concat(Object.keys(s)).forEach(function(n){var b=el("button","",n);b.type="button";b.setAttribute("aria-pressed",n===kat);b.onclick=function(){kat=n;kategori();gambar()};box.appendChild(b)})
+}
+function gambar(){
+  if(!$("cip").children.length)kategori();
+  var q=$("cari").value.toLowerCase(),g=$("grid");g.textContent="";
+  produk.filter(function(p){return(kat==="Semua"||p.kategori===kat)&&(p.nama+" "+p.deskripsi).toLowerCase().indexOf(q)>-1}).forEach(function(p){
+    var k=el("article","kt"),im=el("div","im");
+    if(p.gambar){var i=new Image();i.src=C.erp+p.gambar;i.alt=p.nama;i.loading="lazy";i.onerror=function(){im.textContent="🐱"};im.appendChild(i)}else im.textContent="🐱";
+    var b=el("div","bd");b.appendChild(el("h3","",p.nama));if(p.deskripsi)b.appendChild(el("p","",p.deskripsi));
+    b.appendChild(el("span","hg",rp(p.harga)));b.appendChild(el("span","lb"+(p.tersedia?"":" h"),p.tersedia?"Ready":"Habis"));
+    var t=el("button","btn",p.tersedia?"Tambah ke keranjang":"Habis");t.type="button";t.disabled=!p.tersedia;t.onclick=function(){tambah(p.kode)};
+    b.appendChild(t);k.appendChild(im);k.appendChild(b);g.appendChild(k)
+  });
+  if(!g.children.length)g.appendChild(el("p","st","Tidak ada produk yang cocok."))
+}
+$("cari").oninput=gambar;
+
+// ---- keranjang ----
+function tambah(k){ker[k]=Math.min((ker[k]||0)+1,C.maks);simpan(C.kk,ker);jumlah();toast("Ditambahkan ke keranjang")}
+function total(){var t=0;for(var k in ker){var p=cari(k);if(p&&p.tersedia)t+=p.harga*ker[k]}return t}
+function isiKer(){
+  var b=$("isiKer");b.textContent="";var ada=0;
+  for(var k in ker){(function(k){
+    var p=cari(k),r=el("div","ba"),n=el("div","n");
+    if(!p||!p.tersedia){n.appendChild(el("strong","",p?p.nama:k));n.appendChild(el("small","","Tidak tersedia, tidak ikut dipesan"))}
+    else{ada++;n.appendChild(el("strong","",p.nama));n.appendChild(el("small","",rp(p.harga)))}
+    var q=el("div","qt"),m=el("button","","−");m.type="button";m.setAttribute("aria-label","Kurangi");
+    var s=el("span","",String(ker[k])),pl=el("button","","+");pl.type="button";pl.setAttribute("aria-label","Tambah");
+    m.onclick=function(){ker[k]--;if(ker[k]<1)delete ker[k];ubah()};pl.onclick=function(){ker[k]=Math.min(ker[k]+1,C.maks);ubah()};
+    var h=el("button","btn o","Hapus");h.type="button";h.onclick=function(){delete ker[k];ubah()};
+    q.appendChild(m);q.appendChild(s);q.appendChild(pl);r.appendChild(n);r.appendChild(q);r.appendChild(h);b.appendChild(r)})(k)}
+  if(!Object.keys(ker).length)b.appendChild(el("p","","Keranjangmu masih kosong."));
+  $("totKer").textContent="Perkiraan total: "+rp(total());$("bCek").disabled=!ada
+}
+function ubah(){simpan(C.kk,ker);jumlah();isiKer()}
+$("bKer").onclick=function(){isiKer();$("dKer").showModal()};
+document.querySelectorAll("[data-tutup]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
+
+// ---- checkout ----
+$("bCek").onclick=function(){
+  var s=baca(C.kp,{});$("fNama").value=s.nama||"";$("fWa").value=s.wa||"";$("fAl").value=s.alamat||"";
+  ["eNama","eWa","eAl","eKirim"].forEach(function(i){$(i).textContent=""});$("totCek").textContent="Perkiraan total: "+rp(total());
+  $("dKer").close();$("dCek").showModal()
+};
+$("fCek").onsubmit=function(e){
+  e.preventDefault();var ok=true,nama=$("fNama").value.trim(),wa=rapiWa($("fWa").value),al=$("fAl").value.trim();
+  $("eNama").textContent=nama.length<2?(ok=false,"Nama wajib diisi."):"";
+  $("eWa").textContent=!wa?(ok=false,"Nomor WhatsApp tidak valid. Contoh: 0812xxxxxxx."):"";
+  $("eAl").textContent=al.length<8?(ok=false,"Alamat wajib diisi lengkap."):"";
+  if(!ok)return;
+  var items=[];for(var k in ker){var p=cari(k);if(p&&p.tersedia)items.push({kode:k,nama:p.nama,qty:ker[k],harga:p.harga})}
+  if(!items.length){$("eKirim").textContent="Tidak ada produk tersedia di keranjang.";return}
+  var btn=$("bKirim");btn.disabled=true;btn.textContent="Mengirim…";$("eKirim").textContent="";
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},20000);
+  fetch(C.erp+"/api/method/buat_pesanan",{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},signal:ctl.signal,
+    body:JSON.stringify({nama:nama,no_wa:wa,alamat:al,catatan:$("fCt").value.trim(),website:$("fWeb").value,items:items})})
+  .then(function(r){return r.json()}).then(function(d){
+    clearTimeout(to);var m=d&&d.message;
+    if(m&&m.ok){simpan(C.kp,{nama:nama,wa:$("fWa").value.trim(),alamat:al});ker={};ubah();$("dCek").close();$("noSo").textContent=m.nomor;
+      $("waAdm").href="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Halo CatSociety, saya baru membuat pesanan "+m.nomor+" atas nama "+nama+".");$("dOk").showModal()}
+    else $("eKirim").textContent=(m&&m.pesan)||"Pesanan belum bisa diproses. Coba lagi atau hubungi admin."
+  }).catch(function(){
+    var t="Halo CatSociety, saya mau pesan:\n";items.forEach(function(i){t+="- "+i.nama+" x"+i.qty+"\n"});t+="Nama: "+nama+"\nAlamat: "+al;
+    $("eKirim").textContent="";var a=el("a","","Kirim pesanan lewat WhatsApp");a.href="https://wa.me/"+C.wa+"?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";
+    $("eKirim").appendChild(document.createTextNode("Toko sedang sulit dijangkau. "));$("eKirim").appendChild(a)
+  }).then(function(){btn.disabled=false;btn.textContent="Kirim pesanan"})
+};
+jumlah();muat();
+})();
+</script>
+</body>
+</html>
