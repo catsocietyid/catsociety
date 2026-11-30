@@ -2,423 +2,204 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toko CatSociety – Pesan Langsung</title>
-<meta name="description" content="Katalog makanan, kebutuhan harian, dan aksesori kucing CatSociety. Pesan langsung tanpa bayar di halaman ini — admin mengonfirmasi lewat WhatsApp. Happy Cats, Happy Humans.">
+<meta name="description" content="Pilih produk kucing favoritmu dan kirim pesanan. Admin CatSociety mengonfirmasi lewat WhatsApp.">
+<link rel="canonical" href="https://catsociety.web.id/toko.html">
+<meta name="theme-color" content="#93371d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toko CatSociety – Pesan Langsung">
+<meta property="og:description" content="Pilih produk kucing favoritmu dan kirim pesanan. Admin CatSociety mengonfirmasi lewat WhatsApp.">
+<meta property="og:url" content="https://catsociety.web.id/toko.html">
+<meta property="og:image" content="https://catsociety.web.id/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --brown:#93371D; --brown-dark:#7a2c16; --brown-soft:#f7e8e0;
-    --yellow:#F2E786; --cream:#FFF6E9; --peach:#FDEEDD;
-    --text:#3a241c; --muted:#7a5c4f; --line:#e8d5c8;
-    --green:#2e7d32; --green-bg:#e6f4ea; --grey-bg:#f1edea;
-    --radius:22px; --shadow:0 8px 24px rgba(147,55,29,.10);
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);background:#fff;line-height:1.55}
-  a{color:var(--brown)}
-  img{max-width:100%;display:block}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-
-  /* Header — sama seperti beranda */
-  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-  .topbar{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-  .logo{font-weight:900;font-size:22px;color:var(--brown);text-decoration:none;white-space:nowrap}
-  nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
-  nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px}
-  nav a:hover{color:var(--brown)}
-  .btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;
-    padding:12px 22px;border-radius:999px;text-decoration:none;text-align:center}
-  .btn-brown{background:var(--brown);color:#fff}
-  .btn-brown:hover{background:var(--brown-dark)}
-  .btn-brown:disabled{background:#c9a89a;cursor:not-allowed}
-  .btn-outline{background:#fff;color:var(--brown);border:2px solid var(--brown)}
-  .btn-yellow{background:var(--yellow);color:var(--brown);border:2px solid var(--brown)}
-  .btn-sm{padding:9px 16px;font-size:14px}
-
-  /* Hero */
-  .hero{background:var(--brown);color:#fff;border-radius:0 0 32px 32px}
-  .hero .wrap{padding:44px 20px 40px}
-  .hero h1{margin:0 0 10px;font-size:clamp(28px,5vw,44px);line-height:1.15}
-  .hero p{margin:0 0 18px;max-width:640px;opacity:.95}
-  .hero .note{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
-    padding:8px 14px;border-radius:999px;font-size:14px}
-
-  /* Toolbar: cari + kategori */
-  .toolbar{padding:26px 0 6px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  .search{flex:1;min-width:240px;display:flex;align-items:center;gap:8px;
-    border:2px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff}
-  .search input{border:0;outline:0;flex:1;font:inherit;font-size:16px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{border:2px solid var(--brown);background:#fff;color:var(--brown);border-radius:999px;
-    padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
-  .chip.active{background:var(--brown);color:#fff}
-  .count{color:var(--muted);font-size:14px}
-
-  /* Katalog */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:18px 0 8px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .card .foto{aspect-ratio:4/3;background:var(--cream);display:flex;align-items:center;justify-content:center;
-    font-size:56px;overflow:hidden}
-  .card .foto img{width:100%;height:100%;object-fit:cover}
-  .card .isi{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .card h3{margin:0;font-size:18px;line-height:1.3}
-  .card .desc{margin:0;color:var(--muted);font-size:14px;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .harga{font-size:19px;font-weight:900;color:var(--brown)}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
-  .badge{font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px}
-  .badge.ready{background:var(--green-bg);color:var(--green)}
-  .badge.habis{background:var(--grey-bg);color:#777}
-  .empty,.error{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);
-    padding:28px;text-align:center;margin:18px 0}
-  .error{background:#fdf0ec}
-  .loading{text-align:center;padding:40px;color:var(--muted)}
-
-  /* Keranjang + checkout */
-  .shop{background:var(--cream);border-radius:32px;margin:28px 0;padding:26px}
-  .shop h2{margin:0 0 4px;font-size:26px;color:var(--brown)}
-  .shop p.sub{margin:0 0 18px;color:var(--muted)}
-  .cart-item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);
-    border-radius:16px;padding:12px;margin-bottom:10px}
-  .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:12px;background:var(--peach)}
-  .cart-item .nm{flex:1;min-width:0}
-  .cart-item .nm b{display:block}
-  .cart-item .nm span{color:var(--muted);font-size:14px}
-  .qty{display:flex;align-items:center;gap:6px}
-  .qty button{width:32px;height:32px;border-radius:50%;border:2px solid var(--brown);background:#fff;
-    color:var(--brown);font-weight:900;cursor:pointer;font-size:16px;line-height:1}
-  .hapus{border:0;background:none;color:#b3261e;cursor:pointer;font-weight:700}
-  .total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;
-    border-top:2px dashed var(--line);padding-top:14px;margin-top:6px}
-  form.checkout{display:grid;gap:12px;margin-top:20px}
-  form.checkout label{font-weight:800;font-size:14px}
-  form.checkout input,form.checkout textarea{width:100%;font:inherit;padding:12px 16px;
-    border:2px solid var(--line);border-radius:16px;background:#fff}
-  form.checkout input:focus,form.checkout textarea:focus{outline:3px solid var(--yellow);border-color:var(--brown)}
-  .hint{font-size:13px;color:var(--muted)}
-  .sukses{background:#eaf6ec;border:2px solid #9ccc9f;border-radius:var(--radius);padding:22px}
-  .sukses h3{margin-top:0;color:var(--green)}
-  .sukses code{background:#fff;padding:2px 8px;border-radius:8px;font-size:16px}
-
-  footer{background:var(--brown);color:#fff;margin-top:40px}
-  footer .wrap{padding:32px 20px;display:grid;gap:6px}
-  footer a{color:#ffe9c9}
-  footer small{opacity:.85}
-  @media(max-width:640px){ nav{order:3;width:100%} .shop{padding:18px} }
+:root{--c:#93371d;--k:#fffb8f;--t:#333;--g:#0a6b46}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,Arial,sans-serif;color:var(--t);line-height:1.55;background:#fff}
+.w{width:min(1100px,92%);margin:0 auto}a{color:var(--c)}
+button,input,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;z-index:20}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+header a.l{font-weight:700;text-decoration:none;font-size:1.15rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--c);background:var(--c);color:#fff;font-weight:700;text-decoration:none}
+.btn.o{background:#fff;color:var(--c)}.btn.k{background:var(--k);color:var(--c)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{background:var(--c);color:#fff;padding:28px 0}.hero h1{margin:0 0 6px;font-weight:600}.hero p{margin:0;max-width:60ch}
+.alat{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+.alat input{flex:1;min-width:200px;min-height:44px;padding:0 16px;border:1px solid #bbb;border-radius:999px}
+.cip{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.cip button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #e4c9bb;background:#fff}
+.cip button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.st{font-size:.85rem;color:#666;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;padding-bottom:40px}
+.kt{border:1px solid #eee;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.kt .im{aspect-ratio:4/3;background:#ead9cf;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.kt img{width:100%;height:100%;object-fit:cover}
+.kt .bd{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}.kt h3{margin:0;font-size:1rem}
+.kt p{margin:0;font-size:.85rem;color:#555}.hg{font-weight:700;color:var(--c)}
+.lb{align-self:flex-start;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#e6f4ec;color:var(--g)}.lb.h{background:#eee;color:#555}
+.kt .btn{margin-top:auto;min-height:44px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #eee}.dh h2{margin:0;font-size:1.15rem}
+.db{padding:14px 18px;overflow:auto;max-height:62vh}.df{padding:14px 18px;border-top:1px solid #eee;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.ba{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f2f2f2}.ba .n{flex:1}.ba small{color:#666}
+.qt{display:flex;align-items:center;gap:6px}.qt button{width:44px;height:44px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:1.1rem}
+label{display:block;font-weight:700;margin:12px 0 4px}input[type=text],input[type=tel],textarea{width:100%;padding:10px 14px;border:1px solid #bbb;border-radius:12px}
+.er{color:#b3261e;font-size:.85rem;min-height:1.2em;margin:2px 0 0}.cat{font-size:.82rem;color:#555;background:#fff4ea;border-radius:12px;padding:10px 12px;margin:10px 0}
+.jb{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}.toast.on{opacity:1}
+footer{background:var(--c);color:#fff;padding:22px 0;font-size:.9rem}footer a{color:#fff;margin-right:14px}
 </style>
 </head>
 <body>
+<header><div class="w">
+<a class="l" href="index.html">🐾 CatSociety</a>
+<nav aria-label="Menu toko" style="display:flex;gap:8px;flex-wrap:wrap">
+<a class="btn o" href="katalog.html">Marketplace</a>
+<button class="btn k" id="bKer" type="button"><span>🛒 Keranjang (<span id="jml">0</span>)</span></button>
+</nav></div></header>
 
-<header>
-  <div class="wrap topbar">
-    <a class="logo" href="index.html">🐾 CatSociety</a>
-    <nav>
-      <a href="index.html">Belanja</a>
-      <a href="index.html#mood">Mood Anabul</a>
-      <a href="index.html#sitter">Pet Sitter</a>
-      <a href="index.html#kontak">Kontak</a>
-    </nav>
-    <button class="btn btn-yellow btn-sm" id="btnKeranjang" type="button">🛒 Keranjang (<span id="cartCount">0</span>)</button>
-  </div>
-</header>
+<section class="hero"><div class="w"><h1>Toko CatSociety</h1>
+<p>Pilih produk, kirim pesanan. Tidak ada pembayaran di halaman ini: admin akan menghubungi kamu lewat WhatsApp untuk konfirmasi, ongkir, dan pembayaran.</p></div></section>
 
-<section class="hero">
-  <div class="wrap">
-    <h1>Toko CatSociety — Pesan Langsung 🐾</h1>
-    <p>Semua yang kucing kamu suka: dry food, wet food, premium food, treats, tofu litter, dan aksesori. Stok dan harga di bawah ini diambil langsung dari gudang kami, jadi yang kamu lihat adalah yang benar-benar ada.</p>
-    <span class="note">Tanpa bayar di halaman ini: admin mengonfirmasi lewat WhatsApp. 😼</span>
-  </div>
-</section>
-
-<main class="wrap">
-  <div class="toolbar">
-    <label class="search">🔍 <input id="cari" type="search" placeholder="Cari produk... contoh: dry food" aria-label="Cari produk"></label>
-    <div class="chips" id="kategori"></div>
-  </div>
-  <p class="count" id="ringkasan"></p>
-
-  <div id="status" class="loading">Memuat katalog dari gudang... 🐾</div>
-  <div class="grid" id="katalog"></div>
-
-  <section class="shop" id="keranjangSection">
-    <h2>🛒 Keranjang &amp; Checkout</h2>
-    <p class="sub">Keranjang tersimpan di browser kamu. Tidak perlu bikin akun — cukup Nama + No. WA saat checkout.</p>
-
-    <div id="cartKosong" class="empty">Keranjang masih kosong. Pilih produk di atas, ya — si juragan sudah menunggu. 😼</div>
-    <div id="cartIsi" hidden>
-      <div id="cartItems"></div>
-      <div class="total"><span>Total</span><span id="cartTotal">Rp 0</span></div>
-
-      <form class="checkout" id="formCheckout">
-        <div>
-          <label for="nama">Nama kamu *</label>
-          <input id="nama" required maxlength="140" autocomplete="name" placeholder="Contoh: Budi">
-        </div>
-        <div>
-          <label for="noWa">No. WhatsApp *</label>
-          <input id="noWa" required inputmode="tel" autocomplete="tel" placeholder="Contoh: 089612345678">
-          <span class="hint">Admin akan menghubungimu di nomor ini untuk konfirmasi pesanan.</span>
-        </div>
-        <div>
-          <label for="alamat">Alamat pengiriman *</label>
-          <textarea id="alamat" required rows="3" minlength="10" placeholder="Jl. Cempaka Raya No. 8, Rengas, Tangerang Selatan"></textarea>
-          <span class="hint">Gratis ongkir radius &lt; 5 km. Di luar itu, admin akan infokan ongkirnya dulu sebelum kamu setuju.</span>
-        </div>
-        <button class="btn btn-brown" id="btnPesan" type="submit">Buat Pesanan — Tanpa Bayar</button>
-        <p class="hint">Dengan menekan tombol di atas, pesananmu masuk ke sistem kami sebagai <b>Draft</b>. Stok baru berkurang setelah admin mengonfirmasi dan menekan Submit. Tidak ada pembayaran, tidak ada tagihan otomatis.</p>
-        <p id="pesanError" style="color:#b3261e;font-weight:700" role="alert"></p>
-      </form>
-
-      <div id="sukses" class="sukses" hidden>
-        <h3>Yeay, pesananmu sudah masuk! 🎉</h3>
-        <p>Nomor pesananmu: <code id="noSO"></code> — statusnya <b>Draft</b>.</p>
-        <p>Admin akan segera menghubungimu lewat WhatsApp untuk konfirmasi. Setelah kamu setuju, admin akan Submit pesananmu dan stok otomatis berkurang.</p>
-        <p><a class="btn btn-brown btn-sm" id="chatAdmin" href="https://wa.me/6289654978033" target="_blank" rel="noopener">Chat Admin via WhatsApp 💬</a>
-        <button class="btn btn-outline btn-sm" type="button" onclick="location.reload()">Buat Pesanan Baru</button></p>
-      </div>
-    </div>
-  </section>
-
-  <p style="color:var(--muted)">Masih mau lihat-lihat dulu? Kamu juga bisa belanja lewat marketplace: Shopee, Blibli, dan Tokopedia. Pengiriman ke seluruh Indonesia via marketplace.</p>
+<main class="w">
+<div class="alat"><input type="search" id="cari" placeholder="Cari produk…" aria-label="Cari produk"></div>
+<div class="cip" id="cip" role="group" aria-label="Kategori"></div>
+<p class="st" id="st" role="status">Memuat produk…</p>
+<div class="grid" id="grid"></div>
+<div id="galat" hidden class="cat"></div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <b>🐾 CatSociety — Happy Cats, Happy Humans.</b>
-    <span>📍 Jl. Cempaka Raya No. 8, Rengas, Tangerang Selatan, Banten 15412</span>
-    <span>💬 WhatsApp: <a href="https://wa.me/6289654978033">0896-5497-8033</a> &nbsp;•&nbsp; ⏰ Senin–Sabtu, 09:00–18:00</span>
-    <small>Admin? <a href="https://erp.catsociety.web.id/login">Masuk ke ERPNext</a> untuk memeriksa pesanan masuk.</small>
-  </div>
-</footer>
+<dialog id="dKer" aria-labelledby="tKer"><div class="dh"><h2 id="tKer">Keranjang</h2><button class="btn o" type="button" data-tutup>Tutup</button></div>
+<div class="db" id="isiKer"></div>
+<div class="df"><strong id="totKer" style="margin-right:auto"></strong><button class="btn" id="bCek" type="button">Lanjut checkout</button></div></dialog>
+
+<dialog id="dCek" aria-labelledby="tCek"><form id="fCek" novalidate>
+<div class="dh"><h2 id="tCek">Checkout</h2><button class="btn o" type="button" data-tutup>Tutup</button></div>
+<div class="db">
+<p class="cat">Tidak ada pembayaran di sini. Pesananmu masuk sebagai permintaan; stok baru dikunci setelah admin menyetujui.</p>
+<label for="fNama">Nama</label><input type="text" id="fNama" autocomplete="name" required maxlength="80"><p class="er" id="eNama"></p>
+<label for="fWa">No. WhatsApp</label><input type="tel" id="fWa" autocomplete="tel" inputmode="tel" required placeholder="0812xxxxxxx"><p class="er" id="eWa"></p>
+<label for="fAl">Alamat lengkap</label><textarea id="fAl" rows="3" required maxlength="200" placeholder="Jalan, nomor, kelurahan, kota"></textarea><p class="er" id="eAl"></p>
+<label for="fCt">Catatan (opsional)</label><textarea id="fCt" rows="2" maxlength="90"></textarea>
+<div class="jb" aria-hidden="true"><label for="fWeb">Jangan diisi</label><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>
+<p class="cat">Nama, nomor WA, dan alamat hanya dipakai untuk memproses pesanan ini. Jangan tulis data lain yang tidak perlu.</p>
+<p class="er" id="eKirim" role="alert"></p>
+</div>
+<div class="df"><strong id="totCek" style="margin-right:auto"></strong><button class="btn" id="bKirim" type="submit">Kirim pesanan</button></div></form></dialog>
+
+<dialog id="dOk" aria-labelledby="tOk"><div class="dh"><h2 id="tOk">Pesanan terkirim 🎉</h2></div>
+<div class="db"><p>Nomor pesanan: <strong id="noSo"></strong></p><p>Admin akan menghubungi kamu lewat WhatsApp untuk konfirmasi. Terima kasih sudah belanja di CatSociety!</p></div>
+<div class="df"><a class="btn k" id="waAdm" target="_blank" rel="noopener" href="#">💬 Chat admin</a><button class="btn" type="button" data-tutup>Selesai</button></div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="w"><a href="index.html">Beranda</a><a href="katalog.html">Marketplace</a><a href="https://maps.app.goo.gl/YTKYuK58QKucSRoNA" target="_blank" rel="noopener">Lokasi</a></div></footer>
 
 <script>
-/* ============================================================
-   KONFIGURASI — satu-satunya yang perlu diubah kalau domain pindah.
-   TIDAK ADA API Key / Secret di file ini. Itu disengaja dan wajib:
-   API di ERPNext dibuka untuk tamu (Allow Guest) lewat Server Script,
-   jadi browser tidak perlu — dan tidak boleh — membawa kredensial.
-   ============================================================ */
-const ERP_BASE = "https://erp.catsociety.web.id";
-const API_KATALOG = ERP_BASE + "/api/method/get_katalog";
-const API_PESANAN = ERP_BASE + "/api/method/buat_pesanan";
-const WA_ADMIN = "6289654978033"; // 0896-5497-8033
-const CART_KEY = "catsociety_cart_v1";
+(function(){
+var C={erp:"https://erp.catsociety.web.id",wa:"6289654978033",kk:"cs_keranjang_v1",kd:"cs_katalog_v1",kp:"cs_pemesan_v1",maks:20};
+var $=function(i){return document.getElementById(i)},rp=function(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n)};
+var produk=[],kat="Semua",ker=baca(C.kk,{});
+function baca(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function simpan(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1800)}
+function cari(k){for(var i=0;i<produk.length;i++)if(produk[i].kode===k)return produk[i];return null}
+function rapiWa(s){var n=String(s||"").replace(/\D/g,"");if(n.indexOf("62")===0)n="0"+n.slice(2);else if(n.indexOf("8")===0)n="0"+n;return(n.indexOf("08")===0&&n.length>=10&&n.length<=14)?n:""}
+function petakan(i){var mx=Math.max(0,Math.min(parseInt(i.maks,10)||0,C.maks));return{kode:i.kode,nama:i.nama,harga:Number(i.harga)||0,gambar:i.gambar||"",kategori:i.kategori||"",deskripsi:i.merek?"Merek: "+i.merek:"",tersedia:!!i.ready&&mx>=1,maks:mx}}
+function urlGambar(g){g=String(g||"");if(/^https:\/\//.test(g))return g;if(g.indexOf("/files/")===0)return C.erp+g;return""}
+function batas(k){var p=cari(k);return p&&p.maks?p.maks:C.maks}
+function jumlah(){var n=0;for(var k in ker)n+=ker[k];$("jml").textContent=n}
 
-/* ---------- util ---------- */
-const rupiah = n => "Rp " + (Number(n) || 0).toLocaleString("id-ID");
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-/* ---------- state ---------- */
-let produk = [];          // dari ERPNext
-let kategoriAktif = "Semua";
-let cart = [];
-try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch(e){ cart = []; }
-if (!Array.isArray(cart)) cart = [];
-
-function simpanCart(){
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  renderCart();
+// ---- katalog ----
+function muat(){
+  fetch(C.erp+"/api/method/get_katalog",{credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var m=d.message;if(!m||!m.ok||!Array.isArray(m.items))throw 0;produk=m.items.map(petakan);simpan(C.kd,{p:produk,t:new Date().toLocaleString("id-ID")});
+    $("st").textContent="Data stok dan harga diambil langsung dari toko kami.";gambar()
+  }).catch(function(){
+    var s=baca(C.kd,null);
+    if(s&&s.p){produk=s.p;$("st").textContent="Toko sedang sulit dijangkau. Menampilkan data tersimpan ("+(s.t||"")+"); stok bisa sudah berubah.";gambar()}
+    else{$("st").textContent="";var g=$("galat");g.hidden=false;g.textContent="Katalog belum bisa dimuat. Silakan lihat produk kami di ";var a=el("a","","marketplace");a.href="katalog.html";g.appendChild(a);g.appendChild(document.createTextNode(" atau chat admin lewat WhatsApp."))}
+  })
 }
-function cartQty(){ return cart.reduce((a,c)=>a + c.qty, 0); }
-
-/* ---------- katalog ---------- */
-async function muatKatalog(){
-  const status = $("#status"), grid = $("#katalog");
-  try{
-    const res = await fetch(API_KATALOG, { headers:{ "Accept":"application/json" } });
-    if(!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    produk = Array.isArray(data.message) ? data.message : [];
-    status.hidden = true;
-    if(!produk.length){
-      status.hidden = false; status.className = "empty";
-      status.textContent = "Katalog sedang kosong. Silakan chat admin lewat WhatsApp, ya.";
-      return;
-    }
-    renderKategori();
-    renderKatalog();
-  }catch(err){
-    // Ini perbaikan dari toko.html lama: kalau feed gagal, jangan diam-diam
-    // kosong — beri tahu customer dan beri jalan keluar (marketplace / WA).
-    status.hidden = false; status.className = "error";
-    status.innerHTML = "<b>Katalog belum bisa dimuat.</b><br>" +
-      "Silakan lihat produk kami di marketplace atau chat admin lewat WhatsApp. " +
-      "<br><br><button class='btn btn-brown btn-sm' onclick='muatKatalog()'>Coba Lagi</button> " +
-      "<a class='btn btn-outline btn-sm' href='https://wa.me/" + WA_ADMIN + "' target='_blank' rel='noopener'>Chat Admin 💬</a>";
-    console.error("get_katalog gagal:", err);
-  }
+function kategori(){
+  var s={};produk.forEach(function(p){if(p.kategori)s[p.kategori]=1});var box=$("cip");box.textContent="";
+  ["Semua"].concat(Object.keys(s)).forEach(function(n){var b=el("button","",n);b.type="button";b.setAttribute("aria-pressed",n===kat);b.onclick=function(){kat=n;kategori();gambar()};box.appendChild(b)})
 }
-
-function renderKategori(){
-  const cats = ["Semua", ...new Set(produk.map(p => p.kategori || "Lainnya"))];
-  $("#kategori").innerHTML = cats.map(c =>
-    `<button type="button" class="chip ${c===kategoriAktif?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`
-  ).join("");
-  document.querySelectorAll("#kategori .chip").forEach(b =>
-    b.addEventListener("click", ()=>{ kategoriAktif = b.dataset.cat; renderKategori(); renderKatalog(); }));
+function gambar(){
+  if(!$("cip").children.length)kategori();
+  for(var kk in ker){var pp=cari(kk);if(pp&&pp.tersedia&&ker[kk]>pp.maks)ker[kk]=pp.maks}simpan(C.kk,ker);jumlah();
+  var q=$("cari").value.toLowerCase(),g=$("grid");g.textContent="";
+  produk.filter(function(p){return(kat==="Semua"||p.kategori===kat)&&(p.nama+" "+p.deskripsi).toLowerCase().indexOf(q)>-1}).forEach(function(p){
+    var k=el("article","kt"),im=el("div","im");
+    var u=urlGambar(p.gambar);if(u){var i=new Image();i.src=u;i.alt=p.nama;i.loading="lazy";i.onerror=function(){im.textContent="🐱"};im.appendChild(i)}else im.textContent="🐱";
+    var b=el("div","bd");b.appendChild(el("h3","",p.nama));if(p.deskripsi)b.appendChild(el("p","",p.deskripsi));
+    b.appendChild(el("span","hg",rp(p.harga)));b.appendChild(el("span","lb"+(p.tersedia?"":" h"),p.tersedia?"Ready":"Habis"));
+    var t=el("button","btn",p.tersedia?"Tambah ke keranjang":"Habis");t.type="button";t.disabled=!p.tersedia;t.onclick=function(){tambah(p.kode)};
+    b.appendChild(t);k.appendChild(im);k.appendChild(b);g.appendChild(k)
+  });
+  if(!g.children.length)g.appendChild(el("p","st","Tidak ada produk yang cocok."))
 }
+$("cari").oninput=gambar;
 
-function renderKatalog(){
-  const q = ($("#cari").value || "").toLowerCase();
-  const list = produk.filter(p =>
-    (kategoriAktif==="Semua" || (p.kategori||"Lainnya")===kategoriAktif) &&
-    (!q || (p.item_name+" "+(p.description||"")).toLowerCase().includes(q))
-  );
-  $("#ringkasan").textContent = list.length + " produk" +
-    (kategoriAktif!=="Semua" ? " • kategori: " + kategoriAktif : "") +
-    " • Harga & stok langsung dari gudang ERPNext";
-  $("#katalog").innerHTML = list.length ? list.map(p=>{
-    const ready = Number(p.stok) > 0;
-    const foto = p.image
-      ? `<img src="${esc(p.image)}" alt="${esc(p.item_name)}" loading="lazy" onerror="this.parentElement.textContent='🐾'">`
-      : "🐾";
-    return `<article class="card">
-      <div class="foto">${foto}</div>
-      <div class="isi">
-        <h3>${esc(p.item_name)}</h3>
-        ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
-        <div class="harga">${rupiah(p.harga)}</div>
-        <div class="row">
-          <span class="badge ${ready?"ready":"habis"}">${ready ? "● Ready ("+p.stok+")" : "Habis"}</span>
-          <button class="btn btn-brown btn-sm" type="button" ${ready?"":"disabled"}
-            onclick="tambahKeCart('${esc(p.item_code)}')">+ Keranjang</button>
-        </div>
-      </div>
-    </article>`;
-  }).join("") : `<div class="empty">Tidak ada produk yang cocok dengan pencarianmu. Coba kata lain, ya.</div>`;
+// ---- keranjang ----
+function tambah(k){var mx=batas(k);if((ker[k]||0)>=mx){toast("Maksimal "+mx+" untuk produk ini");return}ker[k]=(ker[k]||0)+1;simpan(C.kk,ker);jumlah();toast("Ditambahkan ke keranjang")}
+function total(){var t=0;for(var k in ker){var p=cari(k);if(p&&p.tersedia)t+=p.harga*ker[k]}return t}
+function isiKer(){
+  var b=$("isiKer");b.textContent="";var ada=0;
+  for(var k in ker){(function(k){
+    var p=cari(k),r=el("div","ba"),n=el("div","n");
+    if(!p||!p.tersedia){n.appendChild(el("strong","",p?p.nama:k));n.appendChild(el("small","","Tidak tersedia, tidak ikut dipesan"))}
+    else{ada++;n.appendChild(el("strong","",p.nama));n.appendChild(el("small","",rp(p.harga)))}
+    var q=el("div","qt"),m=el("button","","−");m.type="button";m.setAttribute("aria-label","Kurangi");
+    var s=el("span","",String(ker[k])),pl=el("button","","+");pl.type="button";pl.setAttribute("aria-label","Tambah");
+    m.onclick=function(){ker[k]--;if(ker[k]<1)delete ker[k];ubah()};pl.onclick=function(){if(ker[k]>=batas(k)){toast("Maksimal "+batas(k)+" untuk produk ini");return}ker[k]++;ubah()};
+    var h=el("button","btn o","Hapus");h.type="button";h.onclick=function(){delete ker[k];ubah()};
+    q.appendChild(m);q.appendChild(s);q.appendChild(pl);r.appendChild(n);r.appendChild(q);r.appendChild(h);b.appendChild(r)})(k)}
+  if(!Object.keys(ker).length)b.appendChild(el("p","","Keranjangmu masih kosong."));
+  $("totKer").textContent="Perkiraan total: "+rp(total());$("bCek").disabled=!ada
 }
-$("#cari").addEventListener("input", renderKatalog);
+function ubah(){simpan(C.kk,ker);jumlah();isiKer()}
+$("bKer").onclick=function(){isiKer();$("dKer").showModal()};
+document.querySelectorAll("[data-tutup]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
 
-/* ---------- keranjang (localStorage) ---------- */
-function tambahKeCart(itemCode){
-  const p = produk.find(x => x.item_code === itemCode);
-  if(!p || Number(p.stok) <= 0) return;
-  const ada = cart.find(c => c.item_code === itemCode);
-  const qtyBaru = (ada ? ada.qty : 0) + 1;
-  if(qtyBaru > Number(p.stok)){
-    alert("Stok " + p.item_name + " tersisa " + p.stok + ".");
-    return;
-  }
-  if(ada) ada.qty = qtyBaru;
-  else cart.push({ item_code:p.item_code, item_name:p.item_name, harga:p.harga, image:p.image||"", qty:1 });
-  simpanCart();
-  document.getElementById("keranjangSection").scrollIntoView({behavior:"smooth"});
-}
-
-function ubahQty(itemCode, delta){
-  const c = cart.find(x => x.item_code === itemCode);
-  const p = produk.find(x => x.item_code === itemCode);
-  if(!c) return;
-  c.qty += delta;
-  if(p && c.qty > Number(p.stok)) c.qty = Number(p.stok);
-  if(c.qty <= 0) cart = cart.filter(x => x.item_code !== itemCode);
-  simpanCart();
-}
-function hapusItem(itemCode){ cart = cart.filter(x => x.item_code !== itemCode); simpanCart(); }
-
-function renderCart(){
-  $("#cartCount").textContent = cartQty();
-  const kosong = cart.length === 0;
-  $("#cartKosong").hidden = !kosong;
-  $("#cartIsi").hidden = kosong;
-  if(kosong) return;
-  $("#cartItems").innerHTML = cart.map(c => `
-    <div class="cart-item">
-      ${c.image ? `<img src="${esc(c.image)}" alt="">` : `<span style="font-size:32px">🐾</span>`}
-      <div class="nm"><b>${esc(c.item_name)}</b><span>${rupiah(c.harga)} / pcs</span></div>
-      <div class="qty">
-        <button type="button" onclick="ubahQty('${esc(c.item_code)}',-1)" aria-label="Kurangi">−</button>
-        <b>${c.qty}</b>
-        <button type="button" onclick="ubahQty('${esc(c.item_code)}',1)" aria-label="Tambah">+</button>
-      </div>
-      <b>${rupiah(c.harga * c.qty)}</b>
-      <button type="button" class="hapus" onclick="hapusItem('${esc(c.item_code)}')">Hapus</button>
-    </div>`).join("");
-  $("#cartTotal").textContent = rupiah(cart.reduce((a,c)=>a + c.harga*c.qty, 0));
-}
-$("#btnKeranjang").addEventListener("click", () =>
-  document.getElementById("keranjangSection").scrollIntoView({behavior:"smooth"}));
-
-/* ---------- checkout: buat Sales Order DRAFT ---------- */
-$("#formCheckout").addEventListener("submit", async (e)=>{
-  e.preventDefault();
-  const errEl = $("#pesanError"); errEl.textContent = "";
-  const btn = $("#btnPesan"); btn.disabled = true; btn.textContent = "Mengirim pesanan...";
-
-  const payload = {
-    nama: $("#nama").value.trim(),
-    no_wa: $("#noWa").value.trim(),
-    alamat: $("#alamat").value.trim(),
-    // "harga" ikut dikirim sesuai spek, tapi SERVER MENGABAIKANNYA
-    // dan mengambil harga asli dari ERPNext — jadi tidak bisa dimanipulasi.
-    items: cart.map(c => ({ nama: c.item_code, qty: c.qty, harga: c.harga }))
-  };
-
-  try{
-    const res = await fetch(API_PESANAN, {
-      method:"POST",
-      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-      body: JSON.stringify(payload)
-    });
-    // Baca body sebagai TEKS dulu — jangan langsung res.json().
-    // Kalau responsnya halaman error HTML (mis. 403), res.json()
-    // gagal dan isi responsnya hilang selamanya. Dengan res.text(),
-    // isi mentah itu tetap bisa ditampilkan dan didiagnosis.
-    const rawText = await res.text();
-    let data = {};
-    try{ data = JSON.parse(rawText); }catch(e){ data = {}; }
-    if(!res.ok){
-      // Tampilkan pesan persis dari server (417 ValidationError dari
-      // frappe.throw / so.insert), bukan cuma "Gagal membuat pesanan."
-      // Frappe mengirimnya di beberapa tempat sekaligus: message,
-      // exception, dan _server_messages (string JSON berisi array).
-      // Tanpa ini, kegagalan di so.insert() tidak bisa dilacak —
-      // itu yang terjadi 29-30 Nov: halaman cuma bilang gagal,
-      // sementara penyebab sebenarnya tersembunyi di respons 417.
-      let msg = "";
-      try{
-        const sm = JSON.parse(data._server_messages || "[]");
-        if(Array.isArray(sm) && sm.length && sm[0].message) msg = sm[0].message;
-      }catch(e){}
-      if(!msg && typeof data.message === "string" && data.message) msg = data.message;
-      if(!msg && typeof data.exception === "string" && data.exception) msg = data.exception;
-      if(!msg && typeof data.exc_type === "string" && data.exc_type) msg = data.exc_type;
-      // Kalau responsnya bukan JSON (mis. halaman 403), tampilkan
-      // teks mentahnya — itulah petunjuk yang hilang selama ini.
-      if(!msg && rawText){
-        msg = rawText.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 400);
-      }
-      // Bersihkan tag HTML yang kadang ikut di _server_messages.
-      msg = String(msg || "").replace(/<[^>]+>/g, "").trim();
-      // "ValidationError: ..." -> tampilkan bagian setelah titik dua,
-      // tapi JANGAN memotong kalau pesannya cuma "PermissionError".
-      if(msg.includes(":") && !/^(PermissionError|CSRFTokenError)$/.test(msg.split(":")[0].trim())) {
-        const after = msg.split(":").slice(1).join(":").trim();
-        if(after) msg = after;
-      }
-      throw new Error(msg || ("Gagal membuat pesanan. (HTTP " + res.status + ") Coba lagi atau chat admin."));
-    }
-    const so = data.message && data.message.sales_order;
-    if(!so) throw new Error("Server tidak mengembalikan nomor pesanan.");
-    $("#noSO").textContent = so;
-    $("#chatAdmin").href = "https://wa.me/" + WA_ADMIN +
-      "?text=" + encodeURIComponent("Halo CatSociety! Saya baru pesan " + so + " di catsociety.web.id. Mohon konfirmasinya, ya. 🐾");
-    $("#formCheckout").hidden = true;
-    $("#sukses").hidden = false;
-    cart = []; simpanCart();
-    document.getElementById("sukses").scrollIntoView({behavior:"smooth"});
-  }catch(err){
-    errEl.textContent = err.message || "Gagal membuat pesanan. Coba lagi atau chat admin lewat WhatsApp.";
-  }finally{
-    btn.disabled = false; btn.textContent = "Buat Pesanan — Tanpa Bayar";
-  }
-});
-
-/* ---------- mulai ---------- */
-renderCart();
-muatKatalog();
+// ---- checkout ----
+$("bCek").onclick=function(){
+  var s=baca(C.kp,{});$("fNama").value=s.nama||"";$("fWa").value=s.wa||"";$("fAl").value=s.alamat||"";
+  ["eNama","eWa","eAl","eKirim"].forEach(function(i){$(i).textContent=""});$("totCek").textContent="Perkiraan total: "+rp(total());
+  $("dKer").close();$("dCek").showModal()
+};
+$("fCek").onsubmit=function(e){
+  e.preventDefault();var ok=true,nama=$("fNama").value.trim(),wa=rapiWa($("fWa").value),al=$("fAl").value.trim();
+  $("eNama").textContent=nama.length<2?(ok=false,"Nama wajib diisi."):"";
+  $("eWa").textContent=!wa?(ok=false,"Nomor WhatsApp tidak valid. Contoh: 0812xxxxxxx."):"";
+  $("eAl").textContent=al.length<10?(ok=false,"Alamat wajib diisi lengkap (jalan, nomor, kelurahan, kota)."):"";
+  if(!ok)return;
+  var items=[];for(var k in ker){var p=cari(k);if(p&&p.tersedia)items.push({kode:k,qty:ker[k]})}
+  if(!items.length){$("eKirim").textContent="Tidak ada produk tersedia di keranjang.";return}
+  var btn=$("bKirim");btn.disabled=true;btn.textContent="Mengirim…";$("eKirim").textContent="";
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},20000);
+  var ct=$("fCt").value.trim(),alamatLengkap=(al+(ct?" | Catatan: "+ct:"")).slice(0,300);
+  fetch(C.erp+"/api/method/buat_pesanan",{method:"POST",credentials:"omit",signal:ctl.signal,
+    body:new URLSearchParams({data:JSON.stringify({nama:nama,wa:wa,alamat:alamatLengkap,website:$("fWeb").value,items:items})})})
+  .then(function(r){return r.json()}).then(function(d){
+    clearTimeout(to);var m=d&&d.message;
+    if(m&&m.ok){simpan(C.kp,{nama:nama,wa:$("fWa").value.trim(),alamat:al});ker={};ubah();$("dCek").close();$("noSo").textContent=m.no_pesanan;
+      $("waAdm").href="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Halo CatSociety, saya baru membuat pesanan "+m.no_pesanan+" atas nama "+nama+".");$("dOk").showModal()}
+    else $("eKirim").textContent=(m&&m.pesan)||"Pesanan belum bisa diproses. Coba lagi atau hubungi admin."
+  }).catch(function(){
+    var t="Halo CatSociety, saya mau pesan:\n";items.forEach(function(i){var p=cari(i.kode);t+="- "+(p?p.nama:i.kode)+" x"+i.qty+"\n"});t+="Nama: "+nama+"\nAlamat: "+al;
+    $("eKirim").textContent="";var a=el("a","","Kirim pesanan lewat WhatsApp");a.href="https://wa.me/"+C.wa+"?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";
+    $("eKirim").appendChild(document.createTextNode("Toko sedang sulit dijangkau. "));$("eKirim").appendChild(a)
+  }).then(function(){btn.disabled=false;btn.textContent="Kirim pesanan"})
+};
+jumlah();muat();
+})();
 </script>
 </body>
 </html>
