@@ -362,7 +362,13 @@ $("#formCheckout").addEventListener("submit", async (e)=>{
       headers:{ "Content-Type":"application/json", "Accept":"application/json" },
       body: JSON.stringify(payload)
     });
-    const data = await res.json().catch(()=>({}));
+    // Baca body sebagai TEKS dulu — jangan langsung res.json().
+    // Kalau responsnya halaman error HTML (mis. 403), res.json()
+    // gagal dan isi responsnya hilang selamanya. Dengan res.text(),
+    // isi mentah itu tetap bisa ditampilkan dan didiagnosis.
+    const rawText = await res.text();
+    let data = {};
+    try{ data = JSON.parse(rawText); }catch(e){ data = {}; }
     if(!res.ok){
       // Tampilkan pesan persis dari server (417 ValidationError dari
       // frappe.throw / so.insert), bukan cuma "Gagal membuat pesanan."
@@ -378,10 +384,20 @@ $("#formCheckout").addEventListener("submit", async (e)=>{
       }catch(e){}
       if(!msg && typeof data.message === "string" && data.message) msg = data.message;
       if(!msg && typeof data.exception === "string" && data.exception) msg = data.exception;
+      if(!msg && typeof data.exc_type === "string" && data.exc_type) msg = data.exc_type;
+      // Kalau responsnya bukan JSON (mis. halaman 403), tampilkan
+      // teks mentahnya — itulah petunjuk yang hilang selama ini.
+      if(!msg && rawText){
+        msg = rawText.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 400);
+      }
       // Bersihkan tag HTML yang kadang ikut di _server_messages.
       msg = String(msg || "").replace(/<[^>]+>/g, "").trim();
-      // "ValidationError: ..." -> tampilkan bagian setelah titik dua.
-      if(msg.includes(":")) msg = msg.split(":").slice(1).join(":").trim();
+      // "ValidationError: ..." -> tampilkan bagian setelah titik dua,
+      // tapi JANGAN memotong kalau pesannya cuma "PermissionError".
+      if(msg.includes(":") && !/^(PermissionError|CSRFTokenError)$/.test(msg.split(":")[0].trim())) {
+        const after = msg.split(":").slice(1).join(":").trim();
+        if(after) msg = after;
+      }
       throw new Error(msg || ("Gagal membuat pesanan. (HTTP " + res.status + ") Coba lagi atau chat admin."));
     }
     const so = data.message && data.message.sales_order;
