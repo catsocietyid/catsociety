@@ -61,7 +61,7 @@ footer{background:var(--c);color:#fff;padding:22px 0;font-size:.9rem}footer a{co
 <a class="l" href="index.html">🐾 CatSociety</a>
 <nav aria-label="Menu toko" style="display:flex;gap:8px;flex-wrap:wrap">
 <a class="btn o" href="katalog.html">Marketplace</a>
-<button class="btn k" id="bKer" type="button"><span>🛒 Keranjang (<span id="jml">0</span>)</span></button>
+<button class="btn k" id="bKer" type="button">🛒 Keranjang (<span id="jml">0</span>)</button>
 </nav></div></header>
 
 <section class="hero"><div class="w"><h1>Toko CatSociety</h1>
@@ -85,8 +85,8 @@ footer{background:var(--c);color:#fff;padding:22px 0;font-size:.9rem}footer a{co
 <p class="cat">Tidak ada pembayaran di sini. Pesananmu masuk sebagai permintaan; stok baru dikunci setelah admin menyetujui.</p>
 <label for="fNama">Nama</label><input type="text" id="fNama" autocomplete="name" required maxlength="80"><p class="er" id="eNama"></p>
 <label for="fWa">No. WhatsApp</label><input type="tel" id="fWa" autocomplete="tel" inputmode="tel" required placeholder="0812xxxxxxx"><p class="er" id="eWa"></p>
-<label for="fAl">Alamat lengkap</label><textarea id="fAl" rows="3" required maxlength="200" placeholder="Jalan, nomor, kelurahan, kota"></textarea><p class="er" id="eAl"></p>
-<label for="fCt">Catatan (opsional)</label><textarea id="fCt" rows="2" maxlength="90"></textarea>
+<label for="fAl">Alamat lengkap</label><textarea id="fAl" rows="3" required maxlength="300"></textarea><p class="er" id="eAl"></p>
+<label for="fCt">Catatan (opsional)</label><textarea id="fCt" rows="2" maxlength="300"></textarea>
 <div class="jb" aria-hidden="true"><label for="fWeb">Jangan diisi</label><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>
 <p class="cat">Nama, nomor WA, dan alamat hanya dipakai untuk memproses pesanan ini. Jangan tulis data lain yang tidak perlu.</p>
 <p class="er" id="eKirim" role="alert"></p>
@@ -102,7 +102,7 @@ footer{background:var(--c);color:#fff;padding:22px 0;font-size:.9rem}footer a{co
 
 <script>
 (function(){
-var C={erp:"https://erp.catsociety.web.id",wa:"6289654978033",kk:"cs_keranjang_v1",kd:"cs_katalog_v1",kp:"cs_pemesan_v1",maks:20};
+var C={erp:"https://erp.catsociety.web.id",wa:"6289654978033",kk:"cs_keranjang_v1",kd:"cs_katalog_v1",kp:"cs_pemesan_v1",maks:50};
 var $=function(i){return document.getElementById(i)},rp=function(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n)};
 var produk=[],kat="Semua",ker=baca(C.kk,{});
 function baca(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
@@ -110,16 +110,13 @@ function simpan(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1800)}
 function cari(k){for(var i=0;i<produk.length;i++)if(produk[i].kode===k)return produk[i];return null}
-function rapiWa(s){var n=String(s||"").replace(/\D/g,"");if(n.indexOf("62")===0)n="0"+n.slice(2);else if(n.indexOf("8")===0)n="0"+n;return(n.indexOf("08")===0&&n.length>=10&&n.length<=14)?n:""}
-function petakan(i){var mx=Math.max(0,Math.min(parseInt(i.maks,10)||0,C.maks));return{kode:i.kode,nama:i.nama,harga:Number(i.harga)||0,gambar:i.gambar||"",kategori:i.kategori||"",deskripsi:i.merek?"Merek: "+i.merek:"",tersedia:!!i.ready&&mx>=1,maks:mx}}
-function urlGambar(g){g=String(g||"");if(/^https:\/\//.test(g))return g;if(g.indexOf("/files/")===0)return C.erp+g;return""}
-function batas(k){var p=cari(k);return p&&p.maks?p.maks:C.maks}
+function rapiWa(s){var n=String(s||"").replace(/\D/g,"");if(n.indexOf("0")===0)n="62"+n.slice(1);else if(n.indexOf("8")===0)n="62"+n;return(n.indexOf("62")===0&&n.length>=11&&n.length<=15)?n:""}
 function jumlah(){var n=0;for(var k in ker)n+=ker[k];$("jml").textContent=n}
 
 // ---- katalog ----
 function muat(){
   fetch(C.erp+"/api/method/get_katalog",{credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    var m=d.message;if(!m||!m.ok||!Array.isArray(m.items))throw 0;produk=m.items.map(petakan);simpan(C.kd,{p:produk,t:new Date().toLocaleString("id-ID")});
+    if(!d.message||!d.message.ok)throw 0;produk=d.message.produk;simpan(C.kd,{p:produk,t:d.message.diperbarui});
     $("st").textContent="Data stok dan harga diambil langsung dari toko kami.";gambar()
   }).catch(function(){
     var s=baca(C.kd,null);
@@ -133,11 +130,10 @@ function kategori(){
 }
 function gambar(){
   if(!$("cip").children.length)kategori();
-  for(var kk in ker){var pp=cari(kk);if(pp&&pp.tersedia&&ker[kk]>pp.maks)ker[kk]=pp.maks}simpan(C.kk,ker);jumlah();
   var q=$("cari").value.toLowerCase(),g=$("grid");g.textContent="";
   produk.filter(function(p){return(kat==="Semua"||p.kategori===kat)&&(p.nama+" "+p.deskripsi).toLowerCase().indexOf(q)>-1}).forEach(function(p){
     var k=el("article","kt"),im=el("div","im");
-    var u=urlGambar(p.gambar);if(u){var i=new Image();i.src=u;i.alt=p.nama;i.loading="lazy";i.onerror=function(){im.textContent="🐱"};im.appendChild(i)}else im.textContent="🐱";
+    if(p.gambar){var i=new Image();i.src=C.erp+p.gambar;i.alt=p.nama;i.loading="lazy";i.onerror=function(){im.textContent="🐱"};im.appendChild(i)}else im.textContent="🐱";
     var b=el("div","bd");b.appendChild(el("h3","",p.nama));if(p.deskripsi)b.appendChild(el("p","",p.deskripsi));
     b.appendChild(el("span","hg",rp(p.harga)));b.appendChild(el("span","lb"+(p.tersedia?"":" h"),p.tersedia?"Ready":"Habis"));
     var t=el("button","btn",p.tersedia?"Tambah ke keranjang":"Habis");t.type="button";t.disabled=!p.tersedia;t.onclick=function(){tambah(p.kode)};
@@ -148,7 +144,7 @@ function gambar(){
 $("cari").oninput=gambar;
 
 // ---- keranjang ----
-function tambah(k){var mx=batas(k);if((ker[k]||0)>=mx){toast("Maksimal "+mx+" untuk produk ini");return}ker[k]=(ker[k]||0)+1;simpan(C.kk,ker);jumlah();toast("Ditambahkan ke keranjang")}
+function tambah(k){ker[k]=Math.min((ker[k]||0)+1,C.maks);simpan(C.kk,ker);jumlah();toast("Ditambahkan ke keranjang")}
 function total(){var t=0;for(var k in ker){var p=cari(k);if(p&&p.tersedia)t+=p.harga*ker[k]}return t}
 function isiKer(){
   var b=$("isiKer");b.textContent="";var ada=0;
@@ -158,7 +154,7 @@ function isiKer(){
     else{ada++;n.appendChild(el("strong","",p.nama));n.appendChild(el("small","",rp(p.harga)))}
     var q=el("div","qt"),m=el("button","","−");m.type="button";m.setAttribute("aria-label","Kurangi");
     var s=el("span","",String(ker[k])),pl=el("button","","+");pl.type="button";pl.setAttribute("aria-label","Tambah");
-    m.onclick=function(){ker[k]--;if(ker[k]<1)delete ker[k];ubah()};pl.onclick=function(){if(ker[k]>=batas(k)){toast("Maksimal "+batas(k)+" untuk produk ini");return}ker[k]++;ubah()};
+    m.onclick=function(){ker[k]--;if(ker[k]<1)delete ker[k];ubah()};pl.onclick=function(){ker[k]=Math.min(ker[k]+1,C.maks);ubah()};
     var h=el("button","btn o","Hapus");h.type="button";h.onclick=function(){delete ker[k];ubah()};
     q.appendChild(m);q.appendChild(s);q.appendChild(pl);r.appendChild(n);r.appendChild(q);r.appendChild(h);b.appendChild(r)})(k)}
   if(!Object.keys(ker).length)b.appendChild(el("p","","Keranjangmu masih kosong."));
@@ -178,22 +174,21 @@ $("fCek").onsubmit=function(e){
   e.preventDefault();var ok=true,nama=$("fNama").value.trim(),wa=rapiWa($("fWa").value),al=$("fAl").value.trim();
   $("eNama").textContent=nama.length<2?(ok=false,"Nama wajib diisi."):"";
   $("eWa").textContent=!wa?(ok=false,"Nomor WhatsApp tidak valid. Contoh: 0812xxxxxxx."):"";
-  $("eAl").textContent=al.length<10?(ok=false,"Alamat wajib diisi lengkap (jalan, nomor, kelurahan, kota)."):"";
+  $("eAl").textContent=al.length<8?(ok=false,"Alamat wajib diisi lengkap."):"";
   if(!ok)return;
-  var items=[];for(var k in ker){var p=cari(k);if(p&&p.tersedia)items.push({kode:k,qty:ker[k]})}
+  var items=[];for(var k in ker){var p=cari(k);if(p&&p.tersedia)items.push({kode:k,nama:p.nama,qty:ker[k],harga:p.harga})}
   if(!items.length){$("eKirim").textContent="Tidak ada produk tersedia di keranjang.";return}
   var btn=$("bKirim");btn.disabled=true;btn.textContent="Mengirim…";$("eKirim").textContent="";
   var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},20000);
-  var ct=$("fCt").value.trim(),alamatLengkap=(al+(ct?" | Catatan: "+ct:"")).slice(0,300);
-  fetch(C.erp+"/api/method/buat_pesanan",{method:"POST",credentials:"omit",signal:ctl.signal,
-    body:new URLSearchParams({data:JSON.stringify({nama:nama,wa:wa,alamat:alamatLengkap,website:$("fWeb").value,items:items})})})
+  fetch(C.erp+"/api/method/buat_pesanan",{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},signal:ctl.signal,
+    body:JSON.stringify({nama:nama,no_wa:wa,alamat:al,catatan:$("fCt").value.trim(),website:$("fWeb").value,items:items})})
   .then(function(r){return r.json()}).then(function(d){
     clearTimeout(to);var m=d&&d.message;
-    if(m&&m.ok){simpan(C.kp,{nama:nama,wa:$("fWa").value.trim(),alamat:al});ker={};ubah();$("dCek").close();$("noSo").textContent=m.no_pesanan;
-      $("waAdm").href="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Halo CatSociety, saya baru membuat pesanan "+m.no_pesanan+" atas nama "+nama+".");$("dOk").showModal()}
+    if(m&&m.ok){simpan(C.kp,{nama:nama,wa:$("fWa").value.trim(),alamat:al});ker={};ubah();$("dCek").close();$("noSo").textContent=m.nomor;
+      $("waAdm").href="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Halo CatSociety, saya baru membuat pesanan "+m.nomor+" atas nama "+nama+".");$("dOk").showModal()}
     else $("eKirim").textContent=(m&&m.pesan)||"Pesanan belum bisa diproses. Coba lagi atau hubungi admin."
   }).catch(function(){
-    var t="Halo CatSociety, saya mau pesan:\n";items.forEach(function(i){var p=cari(i.kode);t+="- "+(p?p.nama:i.kode)+" x"+i.qty+"\n"});t+="Nama: "+nama+"\nAlamat: "+al;
+    var t="Halo CatSociety, saya mau pesan:\n";items.forEach(function(i){t+="- "+i.nama+" x"+i.qty+"\n"});t+="Nama: "+nama+"\nAlamat: "+al;
     $("eKirim").textContent="";var a=el("a","","Kirim pesanan lewat WhatsApp");a.href="https://wa.me/"+C.wa+"?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";
     $("eKirim").appendChild(document.createTextNode("Toko sedang sulit dijangkau. "));$("eKirim").appendChild(a)
   }).then(function(){btn.disabled=false;btn.textContent="Kirim pesanan"})
