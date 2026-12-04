@@ -185,20 +185,15 @@ $("fCek").onsubmit=function(e){
   var items=[];for(var k in ker){var p=cari(k);if(p&&p.tersedia)items.push({kode:k,qty:ker[k]})}
   if(!items.length){$("eKirim").textContent="Tidak ada produk tersedia di keranjang.";return}
   var btn=$("bKirim");btn.disabled=true;btn.textContent="Mengirim…";$("eKirim").textContent="";
-  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},20000);
+  var teksPesanan=items.map(function(i){var p=cari(i.kode);return i.qty+"x "+(p?p.nama:i.kode)+" — "+rp(p?p.harga:0)}).join(String.fromCharCode(10));
   var ct=$("fCt").value.trim(),alamatLengkap=(al+(ct?" | Catatan: "+ct:"")).slice(0,300);
-  fetch(C.erp+"/api/method/buat_pesanan",{method:"POST",credentials:"omit",signal:ctl.signal,
-    body:new URLSearchParams({data:JSON.stringify({nama:nama,wa:wa,alamat:alamatLengkap,website:$("fWeb").value,items:items})})})
-  .then(function(r){return r.json()}).then(function(d){
-    clearTimeout(to);var m=d&&d.message;
-    if(m&&m.ok){simpan(C.kp,{nama:nama,wa:$("fWa").value.trim(),alamat:al});ker={};ubah();$("dCek").close();$("noSo").textContent=m.no_pesanan;
-      $("waAdm").href="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Halo CatSociety, saya baru membuat pesanan "+m.no_pesanan+" atas nama "+nama+".");$("dOk").showModal()}
-    else $("eKirim").textContent=(m&&m.pesan)||"Pesanan belum bisa diproses. Coba lagi atau hubungi admin."
-  }).catch(function(){
-    var t="Halo CatSociety, saya mau pesan:\n";items.forEach(function(i){var p=cari(i.kode);t+="- "+(p?p.nama:i.kode)+" x"+i.qty+"\n"});t+="Nama: "+nama+"\nAlamat: "+al;
-    $("eKirim").textContent="";var a=el("a","","Kirim pesanan lewat WhatsApp");a.href="https://wa.me/"+C.wa+"?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";
-    $("eKirim").appendChild(document.createTextNode("Toko sedang sulit dijangkau. "));$("eKirim").appendChild(a)
-  }).then(function(){btn.disabled=false;btn.textContent="Kirim pesanan"})
+  var teksTotal=rp(total());
+    var url="https://form.jotform.com/263374579532063?"+new URLSearchParams({nama:nama,wa:wa,alamat:alamatLengkap,catatan:ct,pesanan:teksPesanan,total:teksTotal}).toString();
+  var jf=window.open(url,"_blank");
+    if(!jf){$("eKirim").textContent="Form pesanan tidak bisa dibuka. Izinkan pop-up untuk situs ini, lalu coba lagi.";btn.disabled=false;btn.textContent="Kirim pesanan";return}
+    simpan(C.kp,{nama:nama,wa:$("fWa").value.trim(),alamat:al});ker={};ubah();
+      $("eKirim").textContent="Form pesanan sudah terbuka di tab baru. Selesaikan pengiriman di sana ya — admin akan menghubungi kamu lewat WhatsApp.";
+    btn.disabled=false;btn.textContent="Kirim pesanan"
 };
 jumlah();muat();
 })();
