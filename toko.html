@@ -188,7 +188,7 @@ $("fCek").onsubmit=function(e){
   var teksPesanan=items.map(function(i){var p=cari(i.kode);return i.qty+"x "+(p?p.nama:i.kode)+" — "+rp(p?p.harga:0)}).join(String.fromCharCode(10));
   var ct=$("fCt").value.trim(),alamatLengkap=(al+(ct?" | Catatan: "+ct:"")).slice(0,300);
   var teksTotal=rp(total());
-    var url="https://form.jotform.com/263374579532063?"+new URLSearchParams({nama:nama,wa:wa,alamat:alamatLengkap,catatan:ct,pesanan:teksPesanan,total:teksTotal}).toString();
+    var url="https://form.jotform.com/263374579532063?"+["nama="+encodeURIComponent(nama),"wa="+encodeURIComponent(wa),"alamat="+encodeURIComponent(alamatLengkap),"catatan="+encodeURIComponent(ct),"pesanan="+encodeURIComponent(teksPesanan),"total="+encodeURIComponent(teksTotal)].join("&");
   var jf=window.open(url,"_blank");
     if(!jf){$("eKirim").textContent="Form pesanan tidak bisa dibuka. Izinkan pop-up untuk situs ini, lalu coba lagi.";btn.disabled=false;btn.textContent="Kirim pesanan";return}
     simpan(C.kp,{nama:nama,wa:$("fWa").value.trim(),alamat:al});ker={};ubah();
